@@ -4,21 +4,58 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Todo List - Josephine</title>
-    
-    <!-- CSS Eksternal -->
-    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        .completed-text { text-decoration: line-through; opacity: 0.5; font-style: italic; }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-item { animation: slideIn 0.3s ease-out forwards; }
+    </style>
 </head>
-<body>
-    <!-- Header Content -->
-    <header></header>
+<body class="bg-slate-50 min-h-screen py-10 px-4" style="background :cadetblue;">
 
-    Main Content
-    <main></main>
+    <div class="max-w-md mx-auto bg-white rounded-[2rem] shadow-2xl p-8 border border-slate-100">
+        <header class="mb-8 text-center">
+            <h1 class="text-3xl font-black text-indigo-600 tracking-tight">Josephine's Todo List</h1>
+            <p id="current-date" class="text-gray-400 text-xs font-bold uppercase tracking-widest mt-2"></p>
+        </header>
 
-    <!-- Footer Content -->
-    <footer></footer>
+        <section class="space-y-3 mb-8">
+            <input class="w-full bg-slate-100 p-4 rounded-2xl focus:ring-2 focus:ring-indigo-400 outline-none transition-all placeholder:text-slate-400" type="text" id="todo-input" placeholder="Enter a new todo...">
+            <div class="flex gap-2">
+                <input class="flex-1 bg-slate-100 p-4 rounded-2xl focus:ring-2 focus:ring-indigo-400 outline-none text-slate-500" type="date" id="todo-date">
+                <button onclick="addTodos()" class="bg-indigo-500 hover:bg-indigo-600 text-white px-6 rounded-2xl font-bold transition-all active:scale-95 shadow-lg shadow-indigo-200">Add</button>
+            </div>
+        </section>
 
-    <!-- Javascript External -->
-    <script src="script.js"></script>
+        <div class="flex justify-between items-center mb-6 px-1">
+            <select id="todo-filter" onchange="renderTodos()" class="text-slate-500 text-sm font-bold bg-transparent outline-none cursor-pointer hover:text-indigo-600 transition-colors">
+                <option value="all">All Todos</option>
+                <option value="pending">On progress</option>
+                <option value="completed">Done</option>
+            </select>
+            <button onclick="deleteAllTodos()" class="text-[10px] text-red-400 hover:text-red-600 font-black uppercase tracking-tighter">Clear All</button>
+        </div>
+
+        <main class="space-y-8">
+            <section id="active-section">
+                <h2 class="text-[11px] font-black text-slate-300 uppercase tracking-[2px] mb-4">On Progress</h2>
+                <ul id="todo-list" class="space-y-3"></ul>
+            </section>
+
+            <section id="done-section">
+                <h2 class="text-[11px] font-black text-emerald-300 uppercase tracking-[2px] mb-4">Completed</h2>
+                <ul id="done-list" class="space-y-3"></ul>
+            </section>
+        </main>
+
+        <footer class="mt-12 pt-6 border-t border-slate-50">
+            <p class="text-center text-[10px] text-slate-300 font-bold tracking-widest uppercase">© 2026 Josephine Monica</p>
+        </footer>
+    </div>
+
+    <script src="js/script.js"></script>
 </body>
 </html>
